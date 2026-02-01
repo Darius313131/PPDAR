@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Petruta ❤️</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body class="bg-pink-100 flex items-center justify-center min-h-screen">
+
+<!-- AUDIO -->
+<audio id="intro" src="intro.mp3"></audio>
+<audio id="noMusic" src="no.mp3"></audio>
+<audio id="yesMusic" src="yes.mp3"></audio>
+
+<div class="bg-white p-8 rounded-2xl shadow-xl text-center max-w-md w-full">
+
+<img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+class="mx-auto mb-6 rounded-xl" width="200"/>
+
+<h1 class="text-3xl font-bold text-pink-600 mb-6">
+Will you be my Valentine, Petruta? ❤️
+</h1>
+
+<div class="flex justify-center gap-4">
+
+<button id="yesBtn"
+class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-xl font-semibold">
+Yes 💖
+</button>
+
+<button id="noBtn"
+class="bg-gray-400 hover:bg-gray-500 text-white px-6 py-3 rounded-xl font-semibold">
+No 😢
+</button>
+
+</div>
+
+<p id="message"
+class="mt-6 text-xl font-semibold text-pink-500 hidden">
+I knew it! 😍💘 Thank you, Petruta! ❤️
+</p>
+
+</div>
+
+<script>
+
+const intro = document.getElementById("intro");
+const noMusic = document.getElementById("noMusic");
+const yesMusic = document.getElementById("yesMusic");
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+
+let started = false;
+let scale = 1;
+
+// PORNESTE INTRO LA PRIMUL CLICK
+document.body.addEventListener("click", function () {
+  if (!started) {
+    intro.volume = 0.5;
+    intro.play();
+    started = true;
+  }
+}, { once: true });
+
+
+// NO
+noBtn.addEventListener("click", function () {
+
+  scale += 0.2;
+  yesBtn.style.transform = "scale(" + scale + ")";
+
+  intro.pause();
+  yesMusic.pause();
+
+  noMusic.currentTime = 0;
+  noMusic.volume = 0.5;
+  noMusic.play();
+});
+
+
+// YES
+yesBtn.addEventListener("click", function () {
+
+  message.classList.remove("hidden");
+
+  confetti({
+    particleCount: 200,
+    spread: 100,
+    origin: { y: 0.6 }
+  });
+
+  intro.pause();
+  noMusic.pause();
+
+  yesMusic.currentTime = 0;
+  yesMusic.volume = 0.6;
+  yesMusic.play();
+});
+
+</script>
+
+</body>
+</html>
